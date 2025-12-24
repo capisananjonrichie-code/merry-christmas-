@@ -1,0 +1,303 @@
+/* Base background */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        270deg,
+        #ffd1dc,
+        #ff9aa2,
+        #ff6f61,
+        #ffd1dc
+    );
+    background-size: 600% 600%;
+    animation: gradientMove 12s ease infinite;
+
+    font-family: "Georgia", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    overflow: hidden;
+}
+
+/* Gradient animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Snow animation */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px);
+    background-size: 60px 60px, 120px 120px;
+    animation: snowFall 18s linear infinite;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+@keyframes snowFall {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 100vh, 0 160vh; }
+}
+
+/* Fade transitions */
+.fade-in { animation: fadeIn 0.8s ease forwards; }
+.fade-out { animation: fadeOut 0.6s ease forwards; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Home page layout */
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Envelope opening animation */
+.envelope {
+    animation: envelopeOpen 1s ease forwards;
+}
+
+@keyframes envelopeOpen {
+    0% { transform: rotateX(90deg); opacity: 0; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+/* Text */
+h1 {
+    color: #8b0000;
+    font-size: 3rem;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+p {
+    color: #4a0000;
+    font-size: 1.2rem;
+}
+
+/* Button styles + glowing hover + bounce */
+.btn {
+    margin-top: 20px;
+    padding: 14px 30px;
+    background: #c2185b;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    background: #8b0000;
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #ff6f61, 0 0 40px #ff6f61, 0 0 60px #ffd1dc;
+}
+
+/* Bounce animation for button */
+.bounce {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-6px); }
+}
+
+.letter-wrapper {
+    position: relative; /* establishes stacking context */
+    display: inline-block; /* centers wrapper to match letter size */
+}
+
+/* Letter card animations */
+.letter {
+    background: rgba(255,255,255,0.95);
+    padding: 40px 35px;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: letterPop 1s ease, floatSway 4s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 1; /* above peek cards */
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    overflow: visible;
+}
+
+/* NEW — ensure letter content stays above peek cards */
+.letter > *:not(.peek-cards) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Pop fade-in animation */
+@keyframes letterPop {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Gentle floating + slight rotation */
+@keyframes floatSway {
+    0%   { transform: translateY(0px) rotate(-1deg); }
+    25%  { transform: translateY(-4px) rotate(1deg); }
+    50%  { transform: translateY(0px) rotate(-1deg); }
+    75%  { transform: translateY(-4px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(-1deg); }
+}
+
+/* Glow on hover */
+.letter:hover {
+    box-shadow: 0 25px 50px rgba(255, 100, 120, 0.5);
+    transform: translateY(-2px) rotate(0deg);
+}
+
+.letter h2 {
+    color: #b1124d;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    color: #4a0000;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+}
+
+/* Cards container */
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    min-height: 100vh;
+    text-align: center;
+}
+
+/* Grid layout */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+    margin: 20px 0;
+    width: 90%;
+}
+
+/* Card style */
+.card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
+    animation: floatCard 4s ease-in-out infinite alternate;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img {
+    width: 100%;
+    display: block;
+}
+
+.card-text {
+    padding: 10px;
+    font-size: 0.95rem;
+    color: #4a0000;
+}
+
+/* Floating animation */
+@keyframes floatCard {
+    0%   { transform: translateY(0px) rotate(-1deg); }
+    25%  { transform: translateY(-6px) rotate(1deg); }
+    50%  { transform: translateY(0px) rotate(-1deg); }
+    75%  { transform: translateY(-6px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(-1deg); }
+}
+
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(255,100,120,0.4);
+}
+
+/* Button below grid */
+.cards-container .btn {
+    margin-top: 30px;
+}
+
+/* Mini cards peeking from behind the letter */
+.mini-cards {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Container for peek cards */
+.peek-cards {
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* behind the letter paper */
+    pointer-events: none;
+}
+
+/* Base peek card */
+.peek {
+    position: absolute;
+    width: 120px;
+    background: white;              /* Polaroid white background */
+    border-radius: 5px;             /* slight rounding */
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25); /* subtle shadow */
+    padding-bottom: 20px;           /* extra space for Polaroid caption */
+    border: 4px solid #fff;         /* Polaroid border */
+}
+
+.peek img {
+    width: 100%;
+    display: block;
+    border-bottom: 10px solid transparent; /* gives the classic bottom space effect */
+}
+
+.peek .caption {
+    font-size: 0.7rem;
+    color: #4a0000;
+    text-align: center;
+    margin-top: 4px;
+}
+
+/* Left card */
+.peek.left {
+    left: -120px; /* move further left */
+    top: 10%;
+    transform: translateY(-50%) rotate(50deg); /* slightly less extreme rotation */
+}
+
+/* Right cards */
+.peek.right.one {
+    right: -120px; /* move further right */
+    top: 55%;      /* lower for separation */
+    transform: translateY(-50%) rotate(25deg);
+}
+
+.peek.right.two {
+    right: -100px; /* further right */
+    top: 0%;      /* higher for separation */
+    transform: translateY(-50%) rotate(15deg);
+}

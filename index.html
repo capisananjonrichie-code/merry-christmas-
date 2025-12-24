@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Merry Christmas, Mei!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+
+<div class="home envelope">
+    <h1>Merry Christmas, Mei!</h1>
+    <p>Click the button!</p>
+
+    <!-- Background music -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="Lorde - Secrets from a Girl (Who's Seen it All).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button class="btn bounce" onclick="goToCards()">Next</button>
+</div>
+
+<script>
+document.getElementById('bgMusic').volume = 0.3;
+
+function goToCards() {
+    document.body.classList.add("fade-out");
+    setTimeout(() => {
+        window.location.href = "letter.html";
+    }, 600);
+}
+</script>
+
+</body>
+</html>
